@@ -40,8 +40,8 @@ public class VentanaPrincipal extends JFrame {
         // 2. Paneles de cada módulo, con los mismos servicios
         panelEquipos = new PanelEquipos(gestorEquipos);
         panelEmparejamiento = new PanelEmparejamiento(servicioEmparejamiento);
-        tabsPrincipal.addTab("Conformación de equipos", panelEquipos.getPanel());
-        tabsPrincipal.addTab("Emparejamiento de partidas", panelEmparejamiento.getPanel());
+        tabsPrincipal.addTab("Equipos", panelEquipos.getPanel());
+        tabsPrincipal.addTab("Emparejamiento", panelEmparejamiento.getPanel());
 
         // 3. Eventos: al cambiar de pestaña o pulsar Refrescar se actualiza todo
         tabsPrincipal.addChangeListener(e -> refrescarTodo());

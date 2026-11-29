@@ -67,13 +67,16 @@ mvn compile exec:java
 
 ## Estructuras de datos utilizadas
 
-| Estructura | Uso en el proyecto |
-|---|---|
-| `HashMap` | Búsqueda rápida por clave (O(1) promedio) |
-| `HashSet` | Control de elementos únicos (evitar duplicados) |
-| `TreeMap` | Búsqueda del ELO más cercano con `floorKey` / `ceilingKey` |
-| `PriorityQueue` | Cola de emparejamiento: sale primero el equipo que más espera |
-| `ArrayList` | Listas de jugadores y equipos para recorrer y mostrar en la interfaz |
+| Estructura | Dónde se usa | Para qué |
+|---|---|---|
+| `HashMap<String, Jugador>` | `GestorEquipos.jugadores` | Encontrar un jugador por su nickname — O(1) |
+| `HashMap<String, Equipo>` | `GestorEquipos.equipos` | Validar que el nombre del equipo no se repita — O(1) |
+| `HashSet<String>` | `GestorEquipos.registrarEquipoArmado` | Detectar nicknames repetidos en el formulario — O(1) |
+| `TreeMap<Integer, List<Equipo>>` | `GestorEquipos.incompletos` | Equipo incompleto de ELO más cercano (`floorKey` / `ceilingKey`) — O(log k) |
+| `PriorityQueue<SolicitudEmparejamiento>` | `ServicioEmparejamiento.colaEspera` | Atender primero al equipo que más espera — O(log n) |
+| `TreeMap<Integer, List<SolicitudEmparejamiento>>` | `ServicioEmparejamiento.indiceElo` | Rival de ELO más cercano — O(log k) |
+| `HashMap<String, String>` | `ServicioEmparejamiento.ultimoRival` | Evitar la revancha inmediata — O(1) |
+| `ArrayList<Jugador>` | `Equipo.integrantes` | Los hasta 5 integrantes en orden de ingreso |
 
 ## Estructura del proyecto
 
@@ -97,10 +100,14 @@ Matchmaking/
 
 ## Flujo de trabajo en Git
 
-- `main`: versión estable y final.
-- `feature/integracion`: rama donde se integran los módulos de todos.
-- `feature/modelo`, `feature/conformacion-logica`, `feature/conformacion-vista`,
-  `feature/emparejamiento-logica`, `feature/emparejamiento-vista`: una rama por integrante.
+| Integrante | Rama |
+|---|---|
+| Yépez Rafael | `feature/integracion` |
+| Yamberla Dereck | `feature/conformacion-logica` |
+| Murillo Michael | `feature/conformacion-vista` |
+| Montero Francisco | `feature/emparejamiento-logica` |
+| Iza Anthony | `feature/modelo` |
+| Arauz Ariel | `feature/emparejamiento-vista` |
 
-Cada integrante abre un **Pull Request** de su rama hacia `feature/integracion`. Al terminar la integración
-se fusiona `feature/integracion` en `main`.
+Cada integrante sube sus avances con commits frecuentes en su rama y los integra a `main` mediante un
+**Pull Request revisado por otro compañero**.

@@ -8,6 +8,7 @@ out/
 ### IntelliJ IDEA ###
 # Configuración personal de cada integrante (no se comparte)
 .idea/workspace.xml
+.idea/misc.xml
 .idea/shelf/
 .idea/usage.statistics.xml
 .idea/dictionaries/
@@ -20,6 +21,10 @@ out/
 *.iml
 *.ipr
 # OJO: los archivos .form NO se ignoran; contienen el diseño de las ventanas
+
+### Documentos del informe (no se suben al repositorio) ###
+*.docx
+~$*
 
 ### Logs y temporales ###
 *.log
