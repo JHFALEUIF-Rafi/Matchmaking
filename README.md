@@ -18,12 +18,15 @@ La liga se juega por **equipos de 5 jugadores**.
 
 | Integrante | Responsabilidad |
 |---|---|
-| Arauz Ariel | Datos de prueba (`DatosPrueba`) y vista de emparejamiento (`PanelEmparejamiento`) |
+| Arauz Ariel | Datos de prueba (`DatosPrueba`) y vista de emparejamiento (`PanelEmparejamiento`)* |
 | Iza Anthony | Modelo (`Jugador`, `Equipo`, `Partida`, `SolicitudEmparejamiento`, `Division`, `TipoEquipo`, `EstadoPartida`) |
 | Montero Francisco | Lógica de emparejamiento (`ServicioEmparejamiento`) |
-| Murillo Michael | Vista de conformación de equipos (`PanelEquipos`) |
+| Murillo Michael | Vista de conformación de equipos (`PanelEquipos`)* |
 | Yamberla Dereck | Lógica de conformación de equipos (`GestorEquipos`) y excepciones |
 | Yépez Rafael (coordinador) | Ventana principal (`VentanaPrincipal`), integración, repositorio y README |
+
+\* Por las elecciones estudiantiles, estas clases no pudieron completarlas los integrantes asignados.
+Las implementó el coordinador con asistencia de Claude Code; cada archivo indica a quién estaba asignado.
 
 ## Requisitos
 
@@ -45,10 +48,27 @@ La liga se juega por **equipos de 5 jugadores**.
    (clase principal: **`vista.VentanaPrincipal`**).
 
 ### Desde Maven (opcional)
-Primero compilar una vez desde IntelliJ para que se genere el código de los `.form`. Luego:
 ```bash
 mvn compile exec:java
 ```
+
+## Datos de prueba precargados (`DatosPrueba`)
+
+| Qué | Datos | Casos |
+|---|---|---|
+| Equipos completos en la cola, en este orden | Equipo A (1200), Equipo B (1240), Equipo C (1600) | VF07, VF08, VF09 |
+| Equipos incompletos | Quito Gaming (4 jugadores, 1050) y Mixto-1 (3 jugadores, 1500) | VF04, VF06 |
+| Jugadores para "Los Andes" | `AndesTop`, `AndesJungla`, `AndesMid`, `AndesADC`, `AndesSupport` (1100–1300) | VF01, VF03 |
+| Agentes libres | `Libre1450`, `Libre2300`, `Libre1000` | VF04, VF05, VF06 |
+| Jugadores para "Equipo D" | `D_Top`, `D_Jungla`, `D_Mid`, `D_ADC`, `D_Support` (promedio 1350) | VF10 |
+| Jugador inexistente | `zz_noexiste` (no está registrado) | VF02 |
+
+**Orden recomendado para la demostración:** emparejar primero (VF07: Equipo A vs. Equipo B) y después
+registrar "Los Andes" (VF01). Los Andes también tiene ELO 1200: si entra antes a la cola, es el rival más
+cercano de Equipo A y la partida sería Equipo A vs. Los Andes. Luego, Equipo C (1600) y Los Andes (1200)
+quedan en cola sin rival y sirven para VF08 con "Simular espera (30 s)". El rango también crece con el
+tiempo real (Equipo C espera desde que se abre el programa): conviene hacer VF08 en los primeros minutos,
+y pueden bastar menos de 4 clics para llegar a ±400.
 
 ## Módulos implementados
 

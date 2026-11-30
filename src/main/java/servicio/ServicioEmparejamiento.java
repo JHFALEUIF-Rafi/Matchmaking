@@ -7,6 +7,7 @@ import modelo.SolicitudEmparejamiento;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -91,7 +92,7 @@ public class ServicioEmparejamiento {
         return partida;
     }
 
-    public SolicitudEmparejamiento buscarRival(SolicitudEmparejamiento solicitante) {
+    private SolicitudEmparejamiento buscarRival(SolicitudEmparejamiento solicitante) {
         if (solicitante == null || indiceElo.isEmpty()) {
             return null;
         }
@@ -155,8 +156,25 @@ public class ServicioEmparejamiento {
         return colaEspera.size();
     }
 
+    /**
+     * Devuelve la cola en orden de atención (el que más espera primero), con el rango al día.
+     * Ajuste de integración (coordinador): recorrer una PriorityQueue no respeta su orden
+     * de prioridad, por eso se ordena una copia antes de devolverla.
+     */
     public List<SolicitudEmparejamiento> obtenerCola() {
-        return new ArrayList<>(colaEspera);
+        actualizarRangos(LocalDateTime.now());
+        List<SolicitudEmparejamiento> lista = new ArrayList<>(colaEspera);
+        Collections.sort(lista);
+        return lista;
+    }
+
+    /**
+     * Segundos que lleva esperando una solicitud: tiempo real + tiempo simulado.
+     * Ajuste de integración (coordinador): lo usa la tabla de cola de PanelEmparejamiento.
+     */
+    public long segundosEspera(SolicitudEmparejamiento solicitud) {
+        long reales = Math.max(0, Duration.between(solicitud.getHoraEntrada(), LocalDateTime.now()).getSeconds());
+        return reales + esperaSimuladaSegundos.getOrDefault(solicitud.getEquipo().getNombre(), 0L);
     }
 
     public List<Partida> obtenerPartidas() {
